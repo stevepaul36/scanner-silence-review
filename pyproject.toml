@@ -1,0 +1,13 @@
+[project]
+name = "scanner-silence-review"
+version = "0.0.1"
+description = "When a security scanner says 'nothing found', do AI reviewers stop looking — and can we give them better evidence?"
+requires-python = ">=3.10"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
