@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silence Is Not Proof: AI Reviewers and Static-Analysis Misses · Allwin Steve Paul J</title>
+<meta name="description" content="When a security scanner says &quot;nothing found&quot;, do AI reviewers stop looking — and can we give them better evidence?">
+<style>
+:root{--ink:#1b1d22;--muted:#5d6470;--line:#e3e5ea;--bg:#fbfbf9;--card:#fff;--accent:#1f5fbf;--accent-soft:#eaf1fb;--tag:#f1f2f4}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+header.top .brand{font-weight:650;color:var(--ink)}
+header.top nav a{margin-left:20px;color:var(--muted);font-size:14px}
+.hero{padding:64px 0 40px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:600}
+h1{font-size:40px;line-height:1.15;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:22px;margin:48px 0 14px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 6px}
+.lede{font-size:19px;color:#383c44;max-width:720px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--tag);font-size:13px;color:#3b3f47;margin:0 6px 6px 0}
+.status{background:#fff4dc;color:#7a5200}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#c9d3e3;box-shadow:0 4px 18px rgba(20,40,80,.06)}
+.card p{color:var(--muted);font-size:15px;margin:6px 0 14px;flex:1}
+.card .links a{font-size:14px;margin-right:14px;font-weight:550}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;font-weight:600}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:550;font-size:14px;margin:0 8px 8px 0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;border-color:#b9c3d3}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px}
+ol.ms{padding-left:20px}ol.ms li{margin:6px 0}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:56px;padding:20px 0 48px}
+.exp{margin:0 0 18px}.exp .when{color:var(--muted);font-size:14px}
+.mermaid{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+@media (max-width:640px){h1{font-size:30px}.hero{padding:40px 0 24px}header.top nav a{margin-left:12px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="https://allwin-portfolio.onrender.com">Allwin Steve Paul J</a>
+<nav><a href="https://allwin-portfolio.onrender.com#projects">All projects</a><a href="https://github.com/stevepaul36/scanner-silence-review">GitHub</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Project 04 · Security · AI code review</div>
+<h1>Silence Is Not Proof: AI Reviewers and Static-Analysis Misses</h1>
+<p class="lede">When a security scanner says &quot;nothing found&quot;, do AI reviewers stop looking — and can we give them better evidence?</p>
+<span class="pill status">Status: architecture done · build in progress</span>
+<div style="margin-top:18px"><a class="btn primary" href="https://github.com/stevepaul36/scanner-silence-review">View code on GitHub</a><a class="btn" href="https://github.com/stevepaul36/scanner-silence-review/blob/main/docs/GUIDEBOOK.md">Read the guidebook</a></div>
+</section>
+<h2>The problem</h2><p>AI models are increasingly asked to triage security bug reports with a static analyser&#x27;s output as context. A scanner&#x27;s silence isn&#x27;t proof of safety, but a model may treat it that way and wave through real vulnerabilities.</p>
+<h2>What I'm building</h2><p>Build a controlled experiment: vulnerable and fixed versions of open-source JavaScript packages, sorted by whether CodeQL caught the bug, reviewed by several LLMs with and without the scanner&#x27;s verdict. Then test cheap mitigations (state the scanner&#x27;s miss rate, ask for the model&#x27;s verdict first) and stronger evidence (machine-checked proofs for a narrow bug class).</p>
+<h2>Architecture</h2><pre class="mermaid">flowchart LR
+  A[(GitHub advisories&lt;br/&gt;npm vuln + fix commits)] --&gt; B[Checkout vuln / fixed versions]
+  B --&gt; C[CodeQL scan]
+  C --&gt; D{Scanner correct?}
+  D --&gt; E[Case matrix&lt;br/&gt;hit · miss · correct clear · false alarm]
+  E --&gt; F[LLM reviewers&lt;br/&gt;with / without scanner output]
+  F --&gt; G[Verdicts + reasoning]
+  G --&gt; H[Stats: McNemar, mixed-effects]
+  E --&gt; I[Mitigation arms&lt;br/&gt;miss-rate note · verdict-first]
+  I --&gt; F</pre>
+<h2>Components</h2><div class="panel" style="padding:4px 8px"><table><tr><td><b>Case builder</b></td><td>Mine GitHub Security Advisories for npm packages with a fix commit; build vulnerable/fixed pairs.</td></tr><tr><td><b>Scanner runner</b></td><td>CodeQL JS queries, record findings per case.</td></tr><tr><td><b>Review harness</b></td><td>Same prompt across models, randomised order, pre-registered analysis plan.</td></tr><tr><td><b>Mitigations</b></td><td>Prompt variants; optional formal check for path-traversal fixes (Lean/SMT).</td></tr><tr><td><b>Analysis</b></td><td>Paired tests, per-model effects, effect sizes with CIs.</td></tr></table></div>
+<h2>Data</h2><ul><li>GitHub Advisory Database (npm ecosystem), OSV.dev, package tarballs from the npm registry.</li><li>CodeQL CLI (free for open-source research).</li></ul>
+<h2>How it's measured</h2><ul><li>Correct-verdict rate with vs without scanner output, split by scanner hit/miss</li><li>Effect of each mitigation (share of the loss recovered)</li><li>False &#x27;safe&#x27; proofs (must be zero)</li></ul>
+<h2>Roadmap</h2><ol class="ms"><li>Advisory miner and case dataset (≥200 versions)</li><li>CodeQL runs and case matrix</li><li>LLM review harness + pre-registration doc</li><li>Main experiment and mitigations</li><li>Optional formal-proof arm</li><li>Report site with interactive case browser</li></ol>
+<h2>Stack</h2><p><span class="pill">Python</span><span class="pill">CodeQL CLI</span><span class="pill">Node.js</span><span class="pill">Docker sandbox</span><span class="pill">multiple LLM APIs</span><span class="pill">statsmodels; optional Lean 4 / Z3</span></p>
+<h2>Why me</h2><p>Extends my agent-scaffold prompt-injection benchmark (part of my Multimodal LLM Benchmark Suite) from attacks on agents to misleading evidence for agents.</p>
+<p class="note">Independent re-implementation by Allwin Steve Paul J, built on public data only. Inspired by the public abstract of University of Toronto MScAC project 1559 (partner: TrendAI). Not affiliated with or endorsed by TrendAI or the original project team; no results from the original project are reproduced or claimed here.</p>
+</main>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script>
+</body></html>
