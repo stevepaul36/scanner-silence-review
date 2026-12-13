@@ -6,11 +6,16 @@
 **Guidebook:** [docs/GUIDEBOOK.md](docs/GUIDEBOOK.md)
 **Status:** architecture and plan done; implementation in progress.
 
-## Problem
-AI models are increasingly asked to triage security bug reports with a static analyser's output as context. A scanner's silence isn't proof of safety, but a model may treat it that way and wave through real vulnerabilities.
+## What this project is
+Security teams increasingly ask an LLM to judge whether code is vulnerable, often pasting in the output of an automatic scanner. When the scanner says 'nothing found', a model may treat that as proof of safety, even though scanners miss real bugs. This project measures that effect: it shows LLM reviewers real vulnerable and fixed code with and without the scanner's verdict, especially in cases where the scanner was wrong, and tests cheap prompt changes that reduce the damage.
 
-## Goal
-Build a controlled experiment: vulnerable and fixed versions of open-source JavaScript packages, sorted by whether CodeQL caught the bug, reviewed by several LLMs with and without the scanner's verdict. Then test cheap mitigations (state the scanner's miss rate, ask for the model's verdict first) and stronger evidence (machine-checked proofs for a narrow bug class).
+## How my version differs from the original
+The original studied JavaScript packages with CodeQL. Mine studies Python packages with two open-source scanners (Bandit and Semgrep), so I can also ask whether two silent scanners mislead more than one.
+
+## Plan
+Aim for ~150 cases × 4 conditions × 3 models. The headline chart is correct-verdict rate by scanner outcome × condition.
+
+**First deliverable (MVP):** Case dataset, pre-registered plan, main experiment with 2 models, and a results page with an interactive case browser.
 
 ## Repository layout
 ```
@@ -29,4 +34,4 @@ pip install -e .
 ```
 
 ## Attribution
-Independent re-implementation by Allwin Steve Paul J, using public data only. Inspired by the public abstract of University of Toronto MScAC project 1559 (partner: TrendAI). Not affiliated with or endorsed by TrendAI or the original project team.
+Independent project by Allwin Steve Paul J on different open data. Inspired by the public abstract of University of Toronto MScAC project 1559 (partner: TrendAI). Not affiliated with or endorsed by TrendAI or the original project team.
